@@ -1,0 +1,15 @@
+# Secrets — never commit
+.env
+
+# Vault data (SQLite + attachments)
+data/
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+
+# Editor
+*.swp
+*.swo
+.vscode/
+.idea/

@@ -1,0 +1,15 @@
+services:
+  vaultwarden:
+    image: vaultwarden/server:1.35.4
+    container_name: vaultwarden
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      DOMAIN: "https://${DOMAIN}"
+      SIGNUPS_ALLOWED: "false"
+      ADMIN_TOKEN: "${ADMIN_TOKEN}"
+    ports:
+      - "127.0.0.1:8080:80"
+    volumes:
+      - ./data:/data
