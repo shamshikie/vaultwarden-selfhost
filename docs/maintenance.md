@@ -76,6 +76,18 @@ vnstat --iface $(ip route show default | awk '/default/ {print $5; exit}') --mon
 - `tailscale serve status` で転送設定が有効か確認
 - 接続端末が Tailscale に接続されているか確認
 
+**Tailscale Android アプリで「DNS unavailable」警告が出る**
+
+MagicDNS が有効なとき、Android が Tailscale の DNS サーバー（`100.100.100.100`）に到達できない場合に表示されます。フォールバック DNS を追加することで解消できます。
+
+1. [https://login.tailscale.com/admin/dns](https://login.tailscale.com/admin/dns) を開く
+2. **"Nameservers"** → **"Add nameserver"** → **"Custom..."** をクリック
+3. `1.1.1.1`（Cloudflare）または `8.8.8.8`（Google）を追加
+4. **"Override local DNS"** は **オフ** のままにする（オンにすると全 DNS トラフィックが tailnet 経由になり別の問題が起きる可能性がある）
+
+> **注意**: この警告が出ていても Tailscale IP（例: `100.x.y.z`）への直接通信は機能しているため、
+> Bitwarden アプリは通常どおり使えます。ただし `*.ts.net` ホスト名の解決が不安定になる場合があります。
+
 **SMTP テストが失敗する**
 - Gmailのアプリパスワードにスペースが入っていないか確認（GUIには表示されるが不要）
 - `SMTP_SECURITY=starttls` と `SMTP_PORT=587` であることを確認
