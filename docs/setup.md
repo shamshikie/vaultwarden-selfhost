@@ -142,7 +142,7 @@ tailscale status --json | jq -r '.Self.DNSName' | sed 's/\.$//'
 >
 > **方法 A — 推奨（argon2 ハッシュ）:**
 > ```bash
-> docker run --rm -it vaultwarden/server:1.35.4 /vaultwarden hash --preset owasp
+> docker run --rm -it vaultwarden/server:1.38.0 /vaultwarden hash --preset owasp
 > # プロンプトに任意のパスワードを入力すると ADMIN_TOKEN='$argon2id$...' の形で出力される
 > # ADMIN_TOKEN=' ' の中の $argon2id$... の部分だけを .env の ADMIN_TOKEN に設定する
 > # 例: ADMIN_TOKEN="$argon2id$v=19$..."  ← ダブルクォートで囲む
